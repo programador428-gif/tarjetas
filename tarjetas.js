@@ -7,8 +7,11 @@ function crearTarjetas() {
   const FINAL = GETVALUE('txtHasta');
   const SALTO = GETVALUE('txtSalto');
 
+  if (INICIO < 0) {
+    return alert("El valor no puede ser menor a 0");
+  }
   let contenido = "";
-  for (let i = 1; i <= 5; i++) {
+  for (let i = INICIO; i <= FINAL; i += SALTO) {
     contenido += `
       <div class="item">${i}</div>
     `
